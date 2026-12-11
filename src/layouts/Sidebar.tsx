@@ -8,6 +8,7 @@ import {
     ListItemText,
     Divider,
 } from '@mui/material';
+import { NavLink } from 'react-router-dom';
 
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
 import PeopleOutlineIcon from '@mui/icons-material/PeopleOutlined';
@@ -68,29 +69,48 @@ export function Sidebar() {
                 </Typography>
 
                 <List>
-                    {menuItems.map((item) => (
-                        <ListItemButton
-                            key={item.path}
-                            sx={{
-                                borderRadius: 1,
-                                mb: 1,
-                                '&:hover': {
-                                    bgcolor: '#1E293B',
-                                },
-                            }}
-                        >
-                            <ListItemIcon
-                                sx={{
-                                    color: '#CBD5E1',
-                                    minWidth: 40,
-                                }}
-                            >
-                                <item.icon />
-                            </ListItemIcon>
+                    
+{menuItems.map((item) => (
+    <ListItemButton
+        key={item.path}
+        component={NavLink}
+        to={item.path}
+        end={item.path === '/'}
+        sx={{
+            borderRadius: 1,
+            mb: 1,
 
-                            <ListItemText primary={item.label} />
-                        </ListItemButton>
-                    ))}
+            '&:hover': {
+                bgcolor: '#1E293B',
+            },
+
+            '&.active': {
+                bgcolor: 'primary.main',
+                color: '#FFFFFF',
+
+                '&:hover': {
+                    bgcolor: 'primary.dark',
+                },
+
+                '& .MuiListItemIcon-root': {
+                    color: '#FFFFFF',
+                },
+            },
+        }}
+    >
+        <ListItemIcon
+            sx={{
+                color: '#CBD5E1',
+                minWidth: 40,
+            }}
+        >
+            <item.icon />
+        </ListItemIcon>
+
+        <ListItemText primary={item.label} />
+    </ListItemButton>
+))}
+
                 </List>
             </Box>
 

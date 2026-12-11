@@ -1,15 +1,11 @@
 
-import type { ReactNode } from 'react';
 import { Box } from '@mui/material';
+import { Outlet } from 'react-router-dom';
 
 import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
 
-interface MainLayoutProps {
-    children: ReactNode;
-}
-
-export function MainLayout({ children }: MainLayoutProps) {
+export function MainLayout() {
     return (
         <Box
             sx={{
@@ -37,7 +33,7 @@ export function MainLayout({ children }: MainLayoutProps) {
                         p: 3,
                     }}
                 >
-                    {children}
+                    <Outlet />
                 </Box>
             </Box>
         </Box>
