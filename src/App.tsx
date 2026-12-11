@@ -1,42 +1,51 @@
 
 import {
     Box,
-    Button,
+    Typography,
     Card,
     CardContent,
-    Typography,
 } from '@mui/material';
+
+import { MainLayout } from './layouts/MainLayout';
 
 function App() {
     return (
-        <Box
-            sx={{
-                minHeight: '100vh',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                p: 3,
-            }}
-        >
-            <Card sx={{ width: '100%', maxWidth: 500 }}>
-                <CardContent sx={{ p: 4 }}>
-                    <Typography variant="h4" gutterBottom>
-                        Enterprise Hub
-                    </Typography>
+        <MainLayout>
+            <Box>
+                <Typography
+                    variant="h4"
+                    component="h1"
+                    gutterBottom
+                >
+                    Dashboard
+                </Typography>
 
-                    <Typography
-                        color="text.secondary"
-                        sx={{ mb: 3 }}
-                    >
-                        Enterprise Management Dashboard
-                    </Typography>
+                <Typography
+                    sx={{
+                        color: 'text.secondary',
+                        mb: 3,
+                    }}
+                >
+                    Welcome to Enterprise Hub.
+                    Here is your business overview.
+                </Typography>
 
-                    <Button variant="contained">
-                        Get started
-                    </Button>
-                </CardContent>
-            </Card>
-        </Box>
+                <Card>
+                    <CardContent>
+                        <Typography variant="h6">
+                            Welcome, Uriel
+                        </Typography>
+
+                        <Typography
+                            sx={{ color: 'text.secondary' }}
+                        >
+                            Your enterprise management
+                            dashboard is ready.
+                        </Typography>
+                    </CardContent>
+                </Card>
+            </Box>
+        </MainLayout>
     );
 }
 
